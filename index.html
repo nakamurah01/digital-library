@@ -170,7 +170,14 @@
           <span>体育共通ツール</span>
         </button>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="switchPage('taiiku_karada')" id="sub-taiiku_karada" class="taiiku-sub-btn tool-card rounded-xl p-4 flex items-center gap-3.5 cursor-pointer text-left">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-heart-pulse"></i></div>
+          <div>
+            <span class="font-bold text-slate-800 tracking-wider block">体つくり運動</span>
+            <span class="text-xs text-slate-500">体ほぐし・多様な動き</span>
+          </div>
+        </button>
         <button onclick="switchPage('taiiku_kikai')" id="sub-taiiku_kikai" class="taiiku-sub-btn tool-card rounded-xl p-4 flex items-center gap-3.5 cursor-pointer text-left">
           <div class="w-11 h-11 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-medal"></i></div>
           <div>
@@ -357,6 +364,14 @@
         heading: '体育共通ツール一覧',
         tools: [
           { title: '体育振り返りアプリ', desc: 'Web学習アプリ', icon: 'fa-solid fa-clipboard-check', color: 'from-orange-500 to-amber-600', url: 'https://rensyu-romaji.my.canva.site/2026taiiku' }
+        ]
+      },
+      taiiku_karada: {
+        title: '体育：体つくり運動',
+        subtitle: '体つくり運動学習アプリ一覧',
+        heading: '体つくり運動ツール一覧',
+        tools: [
+          { title: 'なわとびアドベンチャー', desc: 'Web学習アプリ', icon: 'fa-solid fa-bolt', color: 'from-emerald-500 to-teal-600', url: 'https://nakamurah01.github.io/jump_rope_adventure/' }
         ]
       },
       taiiku_kikai: {
