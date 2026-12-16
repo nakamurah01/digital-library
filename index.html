@@ -80,10 +80,10 @@
           <button onclick="switchPage('other')" id="nav-other" class="page-tab px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">他教科・共通</button>
         </div>
 
-        <!-- 教員向け：Googleサイト作成ガイド表示ボタン -->
-        <button onclick="toggleGuideModal()" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-lg shadow-sm transition text-xs sm:text-sm cursor-pointer">
-          <i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i>
-          <span>Googleサイト再現ガイド</span>
+        <!-- 管理者専用ボタン（パスワード認証モーダル起動） -->
+        <button onclick="openAdminModal()" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-lg shadow-sm transition text-xs sm:text-sm cursor-pointer">
+          <i class="fa-solid fa-lock text-sky-400"></i>
+          <span>管理者専用</span>
         </button>
       </div>
     </div>
@@ -236,75 +236,41 @@
     </div>
   </div>
 
-  <!-- 教員向け：Googleサイト再現ガイド モーダル -->
-  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white text-slate-800 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
-      <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+  <!-- 管理者専用：パスワード認証モーダル -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center font-bold">
-            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <i class="fa-solid fa-shield-halved"></i>
           </span>
-          <h3 class="text-lg font-bold text-slate-900">Googleサイト ホワイトデジタル設定手順</h3>
+          <h3 class="text-base font-bold tracking-wider">管理者認証</h3>
         </div>
-        <button onclick="toggleGuideModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full hover:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
 
-      <div class="p-6 space-y-6 text-sm text-slate-700 leading-relaxed">
-        <!-- ステップ1 -->
-        <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200">
-          <h4 class="font-bold text-sky-900 text-base mb-2">1. テーマ・カラーコード設定</h4>
-          <p class="mb-2">右メニュー<strong>「テーマ」</strong>内<strong>「ビジョン」</strong>選択後、下記カラーコード入力。</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
-            <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
-              <span class="w-6 h-6 rounded bg-[#0284C7] shrink-0"></span>
-              <div>
-                <div class="text-xs text-slate-500">メイン色</div>
-                <code class="font-bold text-xs text-sky-700 select-all">#0284C7</code>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
-              <span class="w-6 h-6 rounded bg-[#0EA5E9] shrink-0"></span>
-              <div>
-                <div class="text-xs text-slate-500">アクセント色</div>
-                <code class="font-bold text-xs text-sky-700 select-all">#0EA5E9</code>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
-              <span class="w-6 h-6 rounded bg-[#F8FAFC] border border-slate-300 shrink-0"></span>
-              <div>
-                <div class="text-xs text-slate-500">ベース背景色</div>
-                <code class="font-bold text-xs text-sky-700 select-all">#F8FAFC</code>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ステップ2 -->
+      <form onsubmit="verifyAdminPassword(event)" class="p-6 space-y-4">
         <div>
-          <h4 class="font-bold text-slate-900 text-base mb-1.5">2. ヘッダー・背景設定</h4>
-          <ul class="list-disc list-inside space-y-1 text-slate-700">
-            <li>ヘッダー種類：<strong>「バナー」</strong>選択、背景画像にシアン系デジタルグリッド画像配置。</li>
-            <li>セクション背景：<strong>「標準（白背景）」</strong>選択、清潔感・視認性確保。</li>
-          </ul>
+          <label for="adminPasswordInput" class="block text-xs font-bold text-slate-600 mb-1.5 tracking-wider">管理者パスワード入力</label>
+          <input type="password" id="adminPasswordInput" placeholder="パスワード入力" autocomplete="off"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm font-mono tracking-widest">
+          <p id="adminErrorMsg" class="hidden text-xs font-bold text-rose-600 mt-1.5">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i>パスワード不一致
+          </p>
         </div>
 
-        <!-- ステップ3 -->
-        <div>
-          <h4 class="font-bold text-slate-900 text-base mb-1.5">3. 教科ページ構成・追加運用法</h4>
-          <ul class="list-disc list-inside space-y-1.5 text-slate-700">
-            <li>右メニュー<strong>「ページ」</strong>内「国語」「算数」「理科」「社会」「体育」「他教科・共通」作成。</li>
-            <li>新規ツール追加時：既存カード<strong>「複製」</strong>、名称・URL変更完了。</li>
-          </ul>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            取消
+          </button>
+          <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+            <span>編集画面起動</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </button>
         </div>
-      </div>
-
-      <div class="border-t border-slate-200 px-6 py-4 bg-slate-50 flex justify-end">
-        <button onclick="toggleGuideModal()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2 rounded-xl transition">
-          確認完了
-        </button>
-      </div>
+      </form>
     </div>
   </div>
 
@@ -522,10 +488,37 @@
       }, 3000);
     }
 
-    // 作成ガイドモーダル開閉
-    function toggleGuideModal() {
-      const modal = document.getElementById('guideModal');
-      modal.classList.toggle('hidden');
+    // 管理者専用認証設定（初期パスワード: 0000 / 遷移先: チャット編集画面）
+    const ADMIN_PASSWORD = '0000';
+    const ADMIN_CHAT_URL = 'https://gemini.google.com/app/9b8bf50a4624afc5#b6a85b048755a6ba';
+
+    function openAdminModal() {
+      const modal = document.getElementById('adminModal');
+      const input = document.getElementById('adminPasswordInput');
+      const errorMsg = document.getElementById('adminErrorMsg');
+      input.value = '';
+      errorMsg.classList.add('hidden');
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function verifyAdminPassword(event) {
+      event.preventDefault();
+      const input = document.getElementById('adminPasswordInput');
+      const errorMsg = document.getElementById('adminErrorMsg');
+
+      if (input.value === ADMIN_PASSWORD) {
+        closeAdminModal();
+        openTool('管理者編集チャット', ADMIN_CHAT_URL);
+      } else {
+        errorMsg.classList.remove('hidden');
+        input.value = '';
+        input.focus();
+      }
     }
 
     // 初期描画
